@@ -74,7 +74,7 @@ export async function loginUser(req, res) {
         const user = await User.findOne({email : email})
 
         if(user == null){
-            res.status(404).json({messaage : "User not found"})
+            res.status(404).json({message : "User not found"})
             return
         }
 
@@ -95,10 +95,10 @@ export async function loginUser(req, res) {
                 process.env.JWT_SECRET_KEY
             )
 
-            res.json({messaage : "Login Successful", token : token})
+            res.json({messaage : "Login Successful", token : token , isAdmin : user.isAdmin})
 
         }else{
-            res.status(401).json({messaage : "Invalid Password"})
+            res.status(401).json({message : "Invalid Password"})
         }
 
     }catch(err){

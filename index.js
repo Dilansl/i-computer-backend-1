@@ -6,6 +6,7 @@ import authenticate from './middlewares/authenticate.js';
 import dns from "node:dns";
 import productRouter from './routers/productRouter.js';
 import dotenv from "Dotenv"
+import cors from "cors"
 
 dotenv.config()
 
@@ -27,10 +28,11 @@ const app = express()
 
 app.use(express.json())
 app.use(authenticate)
+app.use(cors())
 
-app.use("/student" , studentRouter)
-app.use("/users" ,  userRouter)
-app.use("/products" , productRouter)
+app.use("/api/student" , studentRouter)
+app.use("/api/users" ,  userRouter)
+app.use("/api/products" , productRouter)
 
 
 
